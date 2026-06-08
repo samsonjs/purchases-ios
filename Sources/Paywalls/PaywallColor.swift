@@ -45,6 +45,16 @@ public struct PaywallColor {
     // Only available from iOS 13
     fileprivate var _underlyingColor: (any Sendable)?
 
+    // Declared in the struct body (rather than an extension) so the compiler
+    // does not synthesize a memberwise init. Xcode 27 defaults the optional
+    // `_underlyingColor` to nil in that synthesized init, making it callable as
+    // `init(stringRepresentation:)` and colliding with the throwing initializer.
+    /// "Designated" initializer
+    private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {
+        self.stringRepresentation = stringRepresentation
+        self._underlyingColor = underlyingColor
+    }
+
 }
 
 // MARK: - Public constructors
@@ -119,12 +129,6 @@ private extension PaywallColor {
     }
 
     #endif
-
-    /// "Designated" initializer
-    private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {
-        self.stringRepresentation = stringRepresentation
-        self._underlyingColor = underlyingColor
-    }
 
 }
 
